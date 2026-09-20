@@ -14,6 +14,7 @@ int main(int argc, char *argv[]) {
 
     auto strategy = std::make_unique<FairPriceStrategy>(strategyConfig);
 
+    // Review: The config is loaded above, but the historical data path is still hardcoded here. Running the built binary from a different working directory or with a different dataset requires editing source instead of config.
     Backtest backtest(
 
         "data/lesson07_simulation_events_adapted.txt",
