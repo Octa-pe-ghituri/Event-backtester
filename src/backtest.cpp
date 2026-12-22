@@ -51,8 +51,7 @@ Backtest::Backtest(std::string eventsPath, std::unique_ptr<Strategy> strategy, c
         throw std::invalid_argument("maxTime must not be negative");
     }
 
-    if (maxTime_ == std::numeric_limits<int>::max() ||
-        strategyLatency_ > std::numeric_limits<int>::max() - maxTime_) {
+    if (maxTime_ == std::numeric_limits<int>::max() || strategyLatency_ > std::numeric_limits<int>::max() - maxTime_) {
         throw std::invalid_argument("maxTime plus total latency is too large");
     }
 
