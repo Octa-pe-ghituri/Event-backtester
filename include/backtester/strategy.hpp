@@ -1,9 +1,9 @@
 #pragma once
 
 #include "backtester/book.hpp"
+#include "backtester/market_analytics.hpp"
 #include "backtester/portfolio.hpp"
 #include "backtester/types.hpp"
-#include "backtester/market_analytics.hpp"
 
 #include <map>
 #include <optional>
