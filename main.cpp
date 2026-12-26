@@ -8,15 +8,21 @@ int main(int argc, char *argv[]) {
 
     const std::string configPath = argc > 1 ? argv[1] : "config/backtest.cfg";
 
-    const BacktestConfig backtestConfig = LoadBacktestConfigFromFile(configPath);
+    auto config = LoadConfigFromFile(configPath);
 
-    FairPriceStrategyConfig strategyConfig{"AAPL", -0.482072524654, 8.509332824319, 6.0, 1.0, 6};
+    const BacktestConfig backtestConfig = GetBacktestConfig(config);
+
+    const FairPriceStrategyConfig strategyConfig = GetStrategyConfig(config);
 
     auto strategy = std::make_unique<FairPriceStrategy>(strategyConfig);
 
+    auto events_path = GetEventsPath(config);
+
+    CheckUnknownKeys(config);
+
     Backtest backtest(
 
-        "data/lesson07_simulation_events_adapted.txt",
+        events_path,
 
         std::move(strategy),
 
