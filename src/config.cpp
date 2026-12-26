@@ -209,3 +209,9 @@ const FairPriceStrategyConfig GetStrategyConfig(ConfigMap &config) {
 
     return result;
 }
+
+const std :: string GetEventsPath(ConfigMap & config){
+
+    std :: string events_path = ExtractValue(config, "events_path").value;
+    return events_path;
+}

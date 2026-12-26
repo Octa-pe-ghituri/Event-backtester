@@ -60,8 +60,6 @@ struct StrategyConfig {
     int max_position;
 };
 
-BacktestConfig LoadBacktestConfigFromFile(const std::string &path);
-
 ConfigMap LoadConfigFromFile(const std::string &path);
 
 const BacktestConfig GetBacktestConfig(ConfigMap & config);
@@ -69,5 +67,7 @@ const BacktestConfig GetBacktestConfig(ConfigMap & config);
 const FairPriceStrategyConfig GetStrategyConfig(ConfigMap & config);
 
 void CheckUnknownKeys(const ConfigMap &config);
+
+const std :: string GetEventsPath(ConfigMap & config);
 
 ExtractedEntry ExtractValue(ConfigMap & config,const std :: string key);

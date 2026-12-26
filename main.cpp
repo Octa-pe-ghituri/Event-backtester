@@ -16,9 +16,13 @@ int main(int argc, char *argv[]) {
 
     auto strategy = std::make_unique<FairPriceStrategy>(strategyConfig);
 
+    auto events_path = GetEventsPath(config);
+
+    CheckUnknownKeys(config);
+
     Backtest backtest(
 
-        "data/lesson07_simulation_events_adapted.txt",
+        events_path,
 
         std::move(strategy),
 
